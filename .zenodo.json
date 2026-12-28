@@ -1,0 +1,28 @@
+{
+  "title": "A counterexample to the Torquato–Stillinger pair-correlation conjecture at packing fraction 2^(-n)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "v1.0.0",
+  "publication_date": "2026-12-28",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "<p>For every integer n ≥ 10<sup>9</sup>, we construct a smooth radial function satisfying the Torquato–Stillinger pair-correlation conditions for all packing fractions up to 2<sup>−n</sup>. Any stationary packing realizing these data must have normalized intensity ρv<sub>n</sub> ≤ 2(1.159/1.164)<sup>n</sup>, where v<sub>n</sub> is the volume of the unit ball. This disproves the sufficiency assertion of Conjecture 5.4 at densities attainable by packings with other pair statistics.</p><p>For unit sphere diameter the function vanishes through radius one, is positive at every larger radius and equals one from radius 1.165 onwards. The structure factor vanishes at zero at the terminal fraction and is at least one half everywhere at half that fraction. Yamada’s number-variance inequality holds in every bounded measurable window. The obstruction compares the numbers of near contacts and pairs in an adjacent annulus by counting common neighbors of a point, an edge and a triangle.</p>",
+  "keywords": [
+    "sphere packing",
+    "pair correlation",
+    "realizability",
+    "stationary point processes",
+    "structure factor",
+    "spherical codes",
+    "Yamada condition"
+  ]
+}

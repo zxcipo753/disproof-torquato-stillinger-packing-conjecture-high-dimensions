@@ -1,0 +1,899 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[width=157mm,top=25mm,bottom=27mm,footskip=12mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={A counterexample to the Torquato--Stillinger pair-correlation conjecture at packing fraction 2\textasciicircum(-n)},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Realizability of pair correlations of stationary sphere packings},
+  pdfkeywords={sphere packing, pair correlation, structure factor, spherical code, point process}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\TS}{Torquato--Stillinger}
+\newcommand{\NR}{\mathcal N}
+\newcommand{\GA}{\mathcal G}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\title{\LARGE A counterexample to the Torquato--Stillinger\\
+  pair-correlation conjecture at packing fraction \(2^{-n}\)}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}}}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every integer \(n\ge 10^9\), we construct a smooth radial function \(g_n\)
+that satisfies the \TS{} pair-correlation conditions at every packing fraction
+\(0<\phi\le 2^{-n}\), yet any stationary packing realizing it must satisfy
+\(2^n\phi\le 2(1.159/1.164)^n\).
+For balls of diameter one, \(g_n\) vanishes on \([0,1]\), is positive on
+\((1,\infty)\), and equals one from radius \(1.165\) onwards.
+Its structure factor vanishes at the origin at \(2^{-n}\) and is at least
+\(1/2\) everywhere at \(2^{-n-1}\). Both fractions are attainable by packings
+with other pair statistics. The prescribed number variance satisfies
+Yamada's inequality in every bounded measurable window throughout the stated
+range. The obstruction comes from a bound on near contacts in terms of
+the number of pairs in the adjacent annulus. We obtain it by counting
+common neighbors of a point, an edge and a triangle.
+\end{abstract}
+
+\section{Which pair correlations can a packing realize?}
+
+Consider a packing of unit-diameter balls in \(\R^n\). Can one prescribe the
+mean number of neighbors of a center in each distance interval by checking just
+the signs of the pair correlation and the structure factor?
+Torquato and Stillinger proposed that in sufficiently high dimensions one
+can, subject to the hard core and a decay condition
+\cite[Conjecture~5.4, p.~321]{TS}. Their statement, numbered
+Conjecture~5.1 in \href{https://arxiv.org/pdf/math/0508381\#page=28}{arXiv:math/0508381},
+allows nonnegative tempered pair distributions with
+\(g(r)-1=O(r^{-n-\epsilon})\) for some \(\epsilon>0\).
+It asserts that nonnegativity of the structure factor at the specified
+intensity suffices for realization by a translation-invariant disordered
+packing. We disprove this universal implication by giving, in each
+dimension \(n\ge10^9\), admissible data that no stationary packing can
+realize at the specified intensity.
+
+The difficulty is already visible in the planar example of Torquato and
+Stillinger \cite[pp.~324--325]{TS}. An average of just over four contacts forces
+some disk to have at least five touching neighbors. Their mutual distances
+then conflict with the prescribed gap or force further atoms. In high
+dimensions even an exponentially large number of neighbors can fit around
+one center. Our construction makes the distances \emph{among} those
+neighbors decisive. If hardly any pairs occur in the next annulus, the
+neighbors must either be near each other or stay well apart. Each new
+mutually near center confines their common neighbors to a smaller ball.
+
+\subsection{Pair measures and the main result}
+
+Write \(v_n=|B(0,1)|\), let \(\rho>0\) be the number of centers per unit
+volume, and put
+\[
+  \rho_0=1/v_n,\qquad \lambda=\rho v_n,\qquad \phi=2^{-n}\lambda.
+\]
+A stationary simple point process \(\mathcal X\) of intensity \(\rho\)
+realizes a pair measure \(G\) if, for every nonnegative compactly supported
+Borel function \(f\),
+\begin{equation}\label{eq:realization}
+ \E\!\sum_{\substack{x,y\in\mathcal X\\x\ne y}} f(x,y)
+ =\rho^2\int_{\R^n}\!\int_{\R^n} f(x,x+u)\,G(\mathrm du)\dd x .
+\end{equation}
+Pairs are ordered. For an ordinary radial function, \(G(\mathrm du)=
+g(|u|)\dd u\). If \(G\) vanishes on the open unit ball, then almost surely
+all distinct centers are at distance at least one. Indeed, the expected
+number of closer pairs in each cube of a countable exhaustion is zero.
+
+Let \(H=G-\mathrm du\) denote the difference from Lebesgue measure.
+Here \(H\) is a finite signed measure with compact support. We use
+\begin{equation}\label{eq:structure}
+ \widehat H(k)=\int e^{-ik\cdot u}\,H(\mathrm du),\qquad
+ S_\lambda(k)=1+\lambda\rho_0\widehat H(k).
+\end{equation}
+The terminal packing fraction for fixed \(G\ge0\) is the largest \(\phi\)
+for which \(S_\lambda\ge0\). For any bounded measurable window \(W\), define
+the proposed variance, with \(M=\rho|W|\), by
+\begin{equation}\label{eq:variance}
+ V_\lambda(W)=M+\rho^2\!\int |W\cap(W-u)|\,H(\mathrm du).
+\end{equation}
+An integer count \(J\) of mean \(M\) obeys
+\((J-\lfloor M\rfloor)(J-\lfloor M\rfloor-1)\ge0\). Taking expectations
+gives Yamada's necessary lower bound \cite{Yamada} in part~\textup{(iii)}
+below, where \(\{M\}=M-\lfloor M\rfloor\).
+
+\begin{theorem}\label{thm:main}
+For every integer \(n\ge N=10^9\) there is a radial \(g_n\in C^\infty(\R^n)\)
+with the following properties.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\setlength{\itemsep}{3pt}
+\item \(g_n(r)=0\) for \(0\le r\le1\), \(g_n(r)>0\) for \(r>1\), and
+      \(g_n(r)=1\) for \(r\ge1.165\).
+\item \(S_1(0)=0\), and for every \(k\in\R^n\) and \(0<\lambda\le1\),
+\begin{equation}\label{eq:sbound}
+ S_\lambda(k)\ge 1-\lambda+
+       \frac{\lambda}{2}\min\left\{1,\frac{|k|^2}{2n}\right\}.
+\end{equation}
+The terminal packing fraction is exactly \(2^{-n}\).
+\item For every \(0<\lambda\le1\) and every bounded measurable \(W\),
+\(V_\lambda(W)\ge\{M\}(1-\{M\})\).
+\item Every stationary realization at any positive intensity \(\rho\) satisfies
+\begin{equation}\label{eq:obstruction}
+  \rho v_n\le 2\left(\frac{1.159}{1.164}\right)^n < \frac12 .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+In particular, at half the terminal fraction we have \(S_{1/2}\ge1/2\),
+with equality at zero. The bound \eqref{eq:obstruction} is a necessary
+condition. We make no claim of sharpness for that bound or for \(N\).
+
+\paragraph{Attainment of the densities.}
+On a flat cubical torus of side \(L>4\), take a maximal unit-separated
+set. Its unit balls cover the torus, so it contains at least \(L^n/v_n\)
+points. Its periodic lift has separation at least one. Translate the lift
+uniformly modulo a period and retain centers independently with a suitable
+probability. This gives a stationary packing at each \(0<\lambda\le1\),
+in particular at both fractions in the abstract.
+
+\subsection{Relation to other realizability tests}
+
+Hopkins, Stillinger and Torquato \cite[Eq.~(5)]{HST} bound the mean
+number of neighbors within a radius by the largest possible local count
+at that radius. Our inequality compares counts in \emph{two} distance
+intervals. In the language of the truncated moment problem, it is a
+quadratic inequality valid on every hard-core configuration. Such
+inequalities underlie the realizability criterion of Kuna, Lebowitz and
+Speer \cite[Theorems~3.2 and~3.4]{KLS}. We derive the inequality directly
+and take its expectation in growing cubes.
+
+There is also a way to separate pair data from packings by comparing
+exponential rates. Put \(\alpha_*=\tfrac12\log_2(2\pi/e)\).
+Vanoni, Guo and Torquato \cite[\S VI, Proposition~4 and Eq.~(109)]{VGT}
+announce nonnegative radial functions, constant beyond a finite radius,
+with positive structure factor at packing fractions
+\(2^{-(\alpha_*+o(1))n}\). They defer detailed analytic proofs of the
+constructions to subsequent work. The unrestricted packing bound stated
+in \cite[Theorem~1.1 and p.~3(ii)]{Tanaka} gives
+\(\liminf_{n\to\infty}(-\log_2\Delta_n)/n>\alpha_*\) for the supremal
+packing fraction \(\Delta_n\). Taken together, these statements would
+already contradict universal sufficiency at densities beyond the reach
+of \emph{any} packing. Such a comparison leaves open what happens to
+prescribed data after dilution to an attainable density.
+Theorem~\ref{thm:main} uses neither statement. The same two annuli exclude
+the proposed data down to an exponentially small fraction of their
+terminal intensity.
+
+In the family of \cite[Eq.~(5--13)]{TS}, the optimized step radius approaches one.
+Here the outer edge of the sparse annulus stays at \(1.164\). Indeed at
+each fixed \(1<r<1.164\), our smooth \(g_n(r)\) tends to zero. The
+decay hypothesis of Conjecture~5.4 concerns \(r\to\infty\) at each
+dimension. Pointwise convergence to one at fixed \(r>1\) as
+\(n\to\infty\) would be an additional assumption. The theorem leaves
+open the realizability of the optimized family and the proposed numerical
+lower bound for \(\Delta_n\).
+
+\section{A contact shell and a sparse annulus}\label{sec:construction}
+
+Throughout the proof let \(n\ge N\), and set
+\begin{equation}\label{eq:parameters}
+ a=1+n^{-2},\qquad b=1.164,\qquad c=1.165,\qquad \eta=8^{-n}.
+\end{equation}
+All terminating decimals are exact. To see how the parameters enter,
+start with Lebesgue measure outside the ball of radius \(b\). This
+removes mass \(v_nb^n\). Returning \(v_n(b^n-1)\) at contact leaves
+a deficit of precisely \(v_n\), as required for \(S_1(0)=0\).
+We can smooth both radii while keeping this cancellation exact.
+
+Let \(\sigma_s\) be uniform probability measure on the sphere of radius
+\(s\) in \(\R^n\). For auxiliary radii \(A,R\) put
+\begin{equation}\label{eq:mixture}
+ G(\mathrm du)=\E\left[\ind_{\{|u|\ge R\}}\dd u+
+                    v_n(R^n-1)\sigma_A(\mathrm du)\right].
+\end{equation}
+The expectation defines the data alone. With \(A=1\), \(R=b\), this
+is the step with contact mass and a gap just described. For the smooth
+example write \(f_{l,h}\) for the probability density proportional on
+\((l,h)\) to
+\[
+ \exp\!\left(-\frac{1}{(r-l)(h-r)}\right)
+\]
+and zero elsewhere. Choose \(A\) and \(R\) independently with densities
+\(f_{1,a}\) and \((1-\eta)f_{b,c}+\eta f_{1,a}\), respectively.
+Using the surface area \(nv_nr^{n-1}\) gives the explicit formula
+\begin{equation}\label{eq:smooth}
+ g_n(r)=\Pr(R\le r)+\frac{(\E R^n-1)f_{1,a}(r)}{nr^{n-1}}
+ \quad (r>0),\qquad g_n(0)=0 .
+\end{equation}
+The densities are flat at their endpoints. The small component of the
+law of \(R\) makes the first summand positive at every \(r>1\).
+This proves part~\textup{(i)} and makes \(g_n-1\) compactly supported.
+For either choice of radii, \(H(\R^n)=-v_n\), so
+\begin{equation}\label{eq:affine}
+ S_\lambda(0)=1-\lambda,\qquad S_\lambda=1-\lambda+\lambda S_1 .
+\end{equation}
+In particular, \(\lambda>1\) is impossible even for the Fourier test.
+
+We compare the two displacement sets
+\[
+ \NR=\{u:1\le |u|\le a\},\qquad \GA=\{u:a<|u|<b\}.
+\]
+Put \(m=G(\NR)/v_n\) and \(q=G(\GA)/v_n\). At intensity
+\(\lambda\rho_0\) the corresponding mean counts per center would be
+\(\lambda m\) and \(\lambda q\). For the smooth example, with \(\E_B\)
+denoting expectation under \(f_{b,c}\),
+\[
+ m=(1-\eta)\E_B R^n+\eta a^n-1,\qquad q=\eta(b^n-a^n).
+\]
+Indeed all the spherical mass is in \(\NR\), and the smaller step adds
+\(\eta(a^n-\E[R^n\mid R<a])\) to its normalized mass. For exact contact
+we have \(m=b^n-1\) and \(q=0\). In both cases
+\begin{equation}\label{eq:counts}
+ m\ge (1-\eta)b^n-1,\qquad q\le\eta b^n .
+\end{equation}
+
+\begin{corollary}\label{cor:singular}
+The measure \eqref{eq:mixture} with \(A=1\) and \(R=b\) also satisfies
+parts~\textup{(ii)--(iv)} of Theorem~\ref{thm:main}.
+\end{corollary}
+
+Both examples have the same obstruction, proved in
+Section~\ref{sec:geometry}. We verify Fourier positivity in
+Section~\ref{sec:fourier} and Yamada's inequality in
+Section~\ref{sec:windows} for both examples.
+
+\section{A constraint on two neighbor counts}\label{sec:geometry}
+
+For a finite unit-separated set \(P\subset\R^n\), let \(D(P)\) and
+\(F(P)\) be the numbers of ordered pairs with displacement in \(\NR\)
+and \(\GA\), respectively. We call a pair in the first band near and a
+pair in the second band a gap pair.
+
+\begin{proposition}\label{prop:two}
+For every finite unit-separated \(P\subset\R^n\) with \(n\ge N\),
+\begin{equation}\label{eq:two}
+ D(P)\le 1.159^n|P|+2\cdot 4^n F(P).
+\end{equation}
+\end{proposition}
+
+\subsection{From the finite inequality to the intensity bound}
+
+We first show why the coefficient of \(F(P)\) can be so large.
+Apply \eqref{eq:two} to \(P=\mathcal X\cap W_L\), where \(W_L=[0,L)^n\),
+take expectations and divide by \(\rho|W_L|\). By \eqref{eq:realization}
+the normalized count for either band \(E\) has expectation
+\[
+  \rho\int_E \frac{|W_L\cap(W_L-u)|}{|W_L|}\,G(\mathrm du).
+\]
+At fixed \(n\), the ratio is \(\prod_i(1-|u_i|/L)_+\), which tends
+uniformly to one on both bands. Thus
+\begin{equation}\label{eq:stationary}
+ \lambda\bigl(m-2\cdot 4^n q\bigr)\le 1.159^n .
+\end{equation}
+This step uses only the radial counts and requires no ergodicity. In
+particular the inequality applies if only the rotational average of the
+pair measure agrees with \(G\).
+
+By \eqref{eq:counts} and \(\eta=8^{-n}\),
+\[
+ m-2\cdot 4^n q\ge b^n\bigl(1-8^{-n}-2^{1-n}-b^{-n}\bigr)>b^n/2 .
+\]
+The sum of the three error terms is less than \(1/2\) already at
+\(n=32\) and decreases. Since \(4\cdot1159^{512}<1164^{512}\),
+\eqref{eq:stationary} gives \eqref{eq:obstruction}. It remains to prove
+Proposition~\ref{prop:two}.
+
+\subsection{Common neighbors of three successive cliques}\label{sec:cliques}
+
+First suppose \(F(P)=0\). Join the near pairs to form a graph. If two
+neighbors of a center are nonadjacent, they must be at least \(b\) apart.
+A large independent set in this neighborhood would therefore give a
+large spherical code. To bound the whole neighborhood we must also control
+its degrees. Each such degree counts common neighbors of an edge. Repeating
+the same argument at an edge brings us to a triangle.
+
+For \(j=1,2,3\), let \(M_j\) be the supremum of the number of common
+neighbors of a \(j\)-clique, over all finite configurations with no gap
+pairs in this dimension. No anchor is its own neighbor. With anchors
+\(x_1,\ldots,x_j\), centroid \(\bar x\), and common neighbor \(y\),
+\begin{equation}\label{eq:centroid}
+ |y-\bar x|^2
+ =\frac1j\sum_i |y-x_i|^2-\frac1{j^2}\sum_{i<l}|x_i-x_l|^2
+ \le a^2-\frac{j-1}{2j}=:R_j^2 .
+\end{equation}
+Translate by \(-\bar x\), divide by \(R_j\), and send a resulting vector
+\(z\) to \((z,\sqrt{1-|z|^2})\). This last step cannot decrease distances.
+An independent set thus gives unit vectors in dimension \(d=n+1\) with
+distinct inner products bounded above by
+\begin{equation}\label{eq:caps}
+ s_j(n)=1-\frac{b^2}{2R_j^2},\qquad
+ s_1(n)<0.322562,\quad s_2(n)<0.096746,\quad s_3(n)<-0.01.
+\end{equation}
+All three bounds decrease with \(n\), so it suffices to check them at \(N\).
+Their limits are given by \(s_j(n)\to 1-jb^2/(j+1)\). The choice \(b>\sqrt{4/3}\)
+makes the third limit negative.
+
+For \(j=3\) the squared norm of the sum of \(k\) independent lifted
+vectors is at most \(k-k(k-1)/100\). Hence \(k\le101\). Also every
+clique in the near graph has at most \(n+1\) vertices. Otherwise, for
+\(n+2\) clique vertices choose a nonzero affine dependence
+\(\sum_i u_i=0\), \(\sum_i u_ix_i=0\). Then
+\[
+ 0=\sum_{i,l}u_iu_l |x_i-x_l|^2
+ \le -\norm{u}_2^2+(a^2-1)\norm{u}_1^2
+ \le \bigl[-1+3(n+2)/n^2\bigr]\norm{u}_2^2<0 .
+\]
+Here the off-diagonal unit terms give \(-\norm{u}_2^2\), and each
+remaining squared-distance error lies in \([0,3/n^2]\).
+The Ramsey bound \(R(p,q)\le\binom{p+q-2}{q-1}\) follows by splitting
+at a vertex into neighbors and nonneighbors and inducting on \(p+q\).
+Taking \(p=n+2\), \(q=102\) in the common neighborhood gives
+\begin{equation}\label{eq:ramsey}
+ M_3<\binom{n+102}{101}\le(n+102)^{101}.
+\end{equation}
+
+For \(j=1,2\) let \(U_j\) bound the size of a spherical code in dimension
+\(n+1\) with inner products at most the respective positive bounds in
+\eqref{eq:caps}. In the common neighborhood of a \(j\)-clique each vertex
+has degree at most \(M_{j+1}\), since adjoining that vertex gives a
+\((j+1)\)-clique. A greedy coloring uses at most \(1+M_{j+1}\) colors,
+and each class has size at most \(U_j\). Consequently
+\begin{equation}\label{eq:greedy}
+ M_j\le (1+M_{j+1})U_j\quad (j=2,1).
+\end{equation}
+We now supply finite bounds for both factors, since the difference
+between the required exponential bases is small.
+
+\subsection{A finite spherical code bound}\label{sec:sphere}
+
+We use the spectral form of the spherical linear programming method
+\cite[\S3.3]{BN}. We include the argument to keep track of the
+eigenvalue margin and the degree truncation.
+
+\begin{lemma}\label{lem:spherical}
+Let \(d\ge3\), \(m\ge1\), and let \(J_m\) be the symmetric tridiagonal
+matrix indexed by \(0,\ldots,m\) with zero diagonal and entries
+\begin{equation}\label{eq:recurrence}
+ (J_m)_{i,i+1}=B_i=
+ \sqrt{\frac{(i+1)(i+d-2)}{(2i+d)(2i+d-2)}}\quad (0\le i<m).
+\end{equation}
+If its largest eigenvalue \(\tau\) exceeds \(s\in(0,1)\), any set of
+unit vectors in \(\R^d\) with pairwise inner products at most \(s\)
+has cardinality at most
+\[
+  \frac{1-s}{\tau-s}\binom{d+m}{m}.
+\]
+\end{lemma}
+
+\begin{proof}
+Use uniform probability measure on the unit sphere. Let \(P_i\) be the degree
+\(i\) orthonormal polynomial for the first coordinate, with positive
+leading coefficient. Its weight on \((-1,1)\) is proportional to
+\((1-t^2)^\nu\), where \(\nu=(d-3)/2\). We need two facts about
+these polynomials.
+
+First, \(P_i(u\cdot v)\) is a positive semidefinite kernel, and \(P_i(1)^2\)
+is the dimension of the orthogonal complement of degrees below \(i\)
+in the restrictions of polynomials of degree at most \(i\) to the sphere.
+Indeed, let \(K_i\) be the projection kernel of this complement, written
+as a sum of products over an orthonormal basis. The complement is nonzero
+because \(P_i(u\cdot v)\), for fixed \(u\), is orthogonal to all lower
+degrees in \(v\). To see this, average any such polynomial over rotations
+fixing \(u\). The average is a polynomial in \(t=u\cdot v\) of no larger
+degree, since even transverse powers contribute powers of \(1-t^2\)
+and odd ones vanish. The same argument and rotation invariance show
+that \(K_i(u,v)=c_i P_i(u\cdot v)\). Its diagonal is constant, equal
+to the rank, and also equal to the squared row norm \(c_i^2\). Thus
+\(c_i=P_i(1)>0\). Indeed all \(i\) zeros are in \((-1,1)\), since
+otherwise multiplying by the factors at the interior sign changes
+would contradict orthogonality. This proves the first fact.
+
+Second, multiplication by \(t\) in the orthonormal basis has the entries
+\eqref{eq:recurrence} before truncation. Symmetry and orthogonality give
+the zero diagonal and tridiagonal form. For the coefficients, put
+\[
+ I_i=\int_{-1}^1(1-t^2)^{i+\nu}\dd t,\qquad
+ L_i=\prod_{l=0}^{i-1}(2i+2\nu-l).
+\]
+Factoring a power of \(1-t^2\) after each differentiation shows that
+\((-1)^i(1-t^2)^{-\nu}(\mathrm d/\mathrm dt)^i(1-t^2)^{i+\nu}\)
+is a polynomial of degree \(i\) with leading coefficient \(L_i\).
+Integration by parts \(i\) times gives orthogonality and squared monic
+norm \(i!I_i/(L_i I_0)\). All boundary terms vanish. The ratio of
+successive squared monic norms is \(B_i^2\), as follows by using
+\(I_{i+1}/I_i=(i+\nu+1)/(i+\nu+3/2)\).
+
+Take a positive unit eigenvector \((w_0,\ldots,w_m)\) for \(\tau\).
+Taking absolute values cannot decrease the Rayleigh quotient, and
+the positive links exclude a zero coordinate in a nonnegative top
+eigenvector. With \(P=\sum_{i=0}^m w_iP_i\), the omitted link gives
+\begin{equation}\label{eq:kernel}
+ (t-s)P(t)^2=(\tau-s)P(t)^2+B_m w_m P_{m+1}(t)P(t).
+\end{equation}
+Products of Gram kernels are Gram kernels by tensoring the vectors.
+In particular the last term is positive semidefinite. The kernel
+\(P^2\) has row integral one by orthonormality. Subtracting the mean
+from its Gram vectors therefore gives the positive semidefinite kernel
+\(P^2-1\).
+
+Sum \eqref{eq:kernel} over all ordered pairs of \(k\) code vectors,
+including the diagonal. Off the diagonal the left side is nonpositive,
+so
+\[
+ (\tau-s)k^2\le k(1-s)P(1)^2
+ \le k(1-s)\sum_{i=0}^m P_i(1)^2
+ \le k(1-s)\binom{d+m}{m}.
+\]
+The last two steps use Cauchy--Schwarz and the dimension of all
+polynomials of degree at most \(m\) in \(d\) variables.
+\end{proof}
+
+\subsection{The two code sizes and the cost of gap pairs}\label{sec:numbers}
+
+For the two positive bounds in \eqref{eq:caps}, put \(d=n+1\),
+\(L=10^4\) and \(m=\lfloor\beta d\rfloor\), with \(\beta\) from the table.
+The last \(L\) coordinates of \(J_m\) contain \(L-1\) links. The unit
+vector constant on those coordinates and zero elsewhere has Rayleigh
+quotient at least
+\begin{equation}\label{eq:rayleigh}
+ T(\beta)=2(1-1/L)
+ \frac{\sqrt{(\beta-L/N)(1+\beta-(L+2)/N)}}{1+2\beta}.
+\end{equation}
+Indeed on these links \(i+1\ge\beta d-L\),
+\(i+d-2\ge(1+\beta)d-L-2\), and both denominator factors in
+\eqref{eq:recurrence} are at most \((1+2\beta)d\). The table follows
+by squaring positive rationals.
+\begin{center}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+Anchors & Inner product bound \(s\) & \(\beta\) &
+ Lower bound for \(T(\beta)\) & Lower bound for \(\tau-s\) \\
+\midrule
+1 & 0.322562 & 0.02830 & 0.322800 & 0.000238 \\
+2 & 0.096746 & 0.00240 & 0.097400 & 0.000654 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Write \(h(x)=(1+x)\log(1+x)-x\log x\). The binomial theorem at
+probabilities \(m/(d+m)\) and \(d/(d+m)\) gives
+\(\binom{d+m}{m}\le\exp(dh(m/d))\). Since \(h\) is increasing and both
+eigenvalue margins exceed \(10^{-4}\), Lemma~\ref{lem:spherical} permits
+\(U_j=10^4\exp(dh(\beta_j))\), with \(\beta_j\) from row \(j\). Thus
+\eqref{eq:ramsey} and the two applications of \eqref{eq:greedy} give
+\begin{equation}\label{eq:degree}
+ M_1\le C(n)\exp\bigl((n+1)(h(\beta_1)+h(\beta_2))\bigr)
+      <1.159^n,\qquad C(n)=4\cdot10^8(n+102)^{101}.
+\end{equation}
+
+The final comparison uses only integer powers. With \(Q=10^4\),
+we check by clearing denominators that
+\begin{equation}\label{eq:integer}
+ \exp\bigl(Q(h(\beta_1)+h(\beta_2))\bigr)
+ =\prod_{p\in\{283,24\}}\frac{(Q+p)^{Q+p}}{Q^Q p^p}
+ <\left(\frac{1158}{1000}\right)^Q .
+\end{equation}
+At \(N\) we have \(2C(N)<2^{4096}\),
+\((1159/1158)^{1158}>2\), and \(N>4096\cdot1158\).
+Moreover, expanding the binomial and bounding by a geometric series gives
+\[
+ \frac{C(n+1)}{C(n)}\le\frac{1}{1-101/(n+102)}<\frac{1159}{1158}.
+\]
+Hence \(C(n)1.158^{n+1}<1.159^n\) for every \(n\ge N\).
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:two}]
+When \(F(P)=0\), the sum of the near degrees is at most \(M_1|P|\).
+In general delete the endpoints of all gap pairs. At most \(F(P)\)
+vertices are deleted because this count includes both orders.
+The disjoint open half-balls around the near neighbors of any vertex
+lie in its ball of radius \(a+1/2\), so its near degree is at most
+\((1+2a)^n\le4^n\). Each deleted vertex therefore costs at most
+\(2\cdot4^n\) ordered near pairs. Apply the gap-free estimate to the
+surviving vertices and add these losses.
+\end{proof}
+
+\section{The structure factor at every frequency}\label{sec:fourier}
+
+The large contact mass and the missing ball cancel exactly at zero
+frequency. Near zero their transforms must be compared with their signs
+intact. At higher frequencies we instead bound the oscillations, using
+the small margin \(2c^2<e\).
+
+Let \(\Omega_d(x)\) be the mean of \(e^{ix\theta_1}\) on the unit sphere
+in \(\R^d\). It is real and even. The first coordinate of a uniform
+point in the unit \(n\)-ball has the same density, proportional to
+\((1-u^2)^{(n-1)/2}\), as that of a uniform point on the unit sphere
+in \(\R^{n+2}\). By rotational invariance the normalized Fourier transform
+of the radius-\(R\) ball is therefore \(\Omega_{n+2}(R|k|)\).
+Putting \(t=|k|\), \(X(t)=\Omega_n(At)\), \(Y(t)=\Omega_{n+2}(Rt)\),
+we obtain from \eqref{eq:mixture}
+\begin{equation}\label{eq:component}
+ \begin{aligned}
+ S_1(k)&=\E\,T_{A,R}(t),\\
+ T_{A,R}(t)&=1+(R^n-1)X(t)-R^nY(t)
+             =1-X(t)+R^n\bigl(X(t)-Y(t)\bigr).
+ \end{aligned}
+\end{equation}
+
+\subsection{Bounds for the spherical transform}
+
+\begin{lemma}\label{lem:omega}
+Let \(d\in\{n,n+2\}\), \(u_d=(d-4)/2\), and
+\(\delta_n=200n^2(2/e)^{n/2}\). Then
+\begin{align}
+ e^{-x^2/d}\le\Omega_d(x)\le e^{-x^2/(2d)}
+     &\qquad (0\le x\le u_d),\label{eq:small}\\
+ |\Omega_d(x)|\le\delta_n
+     &\qquad (x\ge u_d).\label{eq:large}
+\end{align}
+For \(Z(t)=\Omega_d(At)\), \(A>0\), and \(0<At\le u_d\) we also have
+\begin{equation}\label{eq:barrier}
+  A^2/d\le -Z'(t)/(tZ(t))\le 2A^2/d .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Integration against the coordinate density proportional to
+\((1-u^2)^{(d-3)/2}\) gives the ratio \((2j-1)/(d+2j-2)\) of the
+\(2j\)-th moment to the preceding even moment by integration by parts.
+The convergent Taylor series of \(Z\) thus gives
+\[
+ Z''+\frac{d-1}{t}Z'+A^2Z=0,\qquad
+ Z(t)=1-\frac{A^2t^2}{2d}+\frac{A^4t^4}{8d(d+2)}+O(t^6).
+\]
+While \(Z>0\), write \(p=-Z'/(tZ)\). Differentiating gives
+\begin{equation}\label{eq:riccati}
+ tp'=A^2-dp+t^2p^2,\qquad
+ p(t)=\frac{A^2}{d}+\frac{A^4t^2}{d^2(d+2)}+O(t^4).
+\end{equation}
+The expansion places \(p\) between the two bounds of \eqref{eq:barrier}
+for small positive \(t\). At the lower bound the right side is positive,
+and at the upper bound it is negative for \(At<d/2\). A first crossing
+is impossible before \(At=u_d\). Integrating \((\log Z)'=-tp\) gives
+\eqref{eq:small} up to any putative first zero. The positive lower bound
+excludes such a zero throughout the interval.
+
+For even \(d=2\nu+2\) the same series gives, for every \(x>0\),
+\[
+ \Omega_d(x)=\nu!(2/x)^\nu J_\nu(x),\qquad
+ J_\nu(x)=\sum_{j\ge0}\frac{(-1)^j(x/2)^{2j+\nu}}{j!(j+\nu)!}.
+\]
+Expanding \(\exp((x/2)(e^{i\theta}-e^{-i\theta}))\) identifies
+\(J_\nu(x)\) with the Fourier coefficient of order \(\nu\) of
+\(e^{ix\sin\theta}\). Thus \(|J_\nu(x)|\le1\).
+For \(x\ge\nu-1\) we get
+\begin{equation}\label{eq:factorial}
+ \nu!(2/x)^\nu\le e^3\nu(2/e)^\nu.
+\end{equation}
+Indeed \(\log(\nu!)\le\int_1^\nu\log u\dd u+\log\nu\) and
+\((\nu/(\nu-1))^\nu\le e^2\).
+
+For odd \(d=2\nu+3\), condition on the last coordinate \(U\) of the
+uniform unit vector. The remaining direction is uniform in dimension
+\(2\nu+2\). Apply the bound \(\nu!(2/y)^\nu\) at
+\(y=x\sqrt{1-U^2}\), which need not exceed the even cutoff. This gives
+\[
+ |\Omega_d(x)|\le\nu!(2/x)^\nu
+ \frac{\int_{-1}^1 (1-u^2)^{\nu/2}\dd u}
+      {\int_{-1}^1 (1-u^2)^\nu\dd u}
+ \le 2\sqrt{2\nu}\,\nu!(2/x)^\nu .
+\]
+On \(|u|\le1/\sqrt{2\nu}\) the denominator integrand is at least
+\(1/2\) by Bernoulli's inequality. Here \(x\ge u_d=\nu-1/2\)
+suffices for \eqref{eq:factorial}. In both parities
+\(n/2-3/2\le\nu\le n\), \(2\sqrt{2\nu}\le2n\), and
+\((e/2)^{3/2}<2\). These inequalities and \(e<3\) give
+\eqref{eq:large}.
+\end{proof}
+
+\subsection{Comparing the shell and the ball}
+
+Write \(w(t)=\min\{1,t^2/(2n)\}\). We first consider
+\(1\le A\le a\) and \(b\le R\le c\), which include the case of exact
+contact. We claim that \(T_{A,R}(t)\ge(3/5)w(t)\) for all \(t\ge0\).
+
+\paragraph{Before the ball cutoff.}
+If \(Rt\le u_{n+2}\), then \(At\le u_n\), since
+\(a/b\le(n-4)/(n-2)\). Both \(X\) and \(Y\) are positive.
+Put \(p=-X'/(tX)\) for \(t>0\). Substituting their two differential
+equations gives
+\begin{equation}\label{eq:wronskian}
+ \frac{\mathrm d}{\mathrm dt}\left[t^{n+1}(X'Y-XY')\right]
+   =t^{n+1}XY\bigl(R^2-A^2-2p\bigr).
+\end{equation}
+In fact \(X''+(n+1)X'/t+R^2X=(R^2-A^2)X+2X'/t\).
+By \eqref{eq:barrier} the last factor in \eqref{eq:wronskian} is at least
+\(b^2-a^2(1+4/n)>0\). Both comparisons of parameters hold at \(N\)
+and improve with \(n\). The bracket on the left tends to zero at the
+origin, so \((X/Y)'\ge0\). Since \(X(0)=Y(0)=1\), this proves
+\(X\ge Y\), even arbitrarily close to zero. Hence
+\[
+ T_{A,R}(t)\ge 1-X(t)\ge 1-e^{-t^2/(2n)}
+     \ge (1-e^{-1})w(t)\ge\tfrac35 w(t).
+\]
+The penultimate inequality uses concavity on \([0,1]\) and monotonicity
+thereafter for \(x\mapsto 1-e^{-x}\).
+
+\paragraph{Beyond the ball cutoff.}
+If \(Rt\ge u_{n+2}\), then \(|Y|\le\delta_n\).
+The shell need only satisfy \(X\ge-\delta_n\). This follows from
+\eqref{eq:small} before its own cutoff and \eqref{eq:large} afterwards.
+By the first form of \(T_{A,R}\) in \eqref{eq:component},
+\begin{equation}\label{eq:loss}
+ T_{A,R}(t)\ge1-2c^n\delta_n
+   =1-400n^2(c\sqrt{2/e})^n>9/10.
+\end{equation}
+For the last step take \(r_0=1999/2000\).
+Then \(2c^2<2.718\,r_0^2<e\,r_0^2\). Also \(r_0^{2000}<1/2\)
+and \(4000N^2<2^{80}\), so \(400N^2r_0^N<1/10\).
+The ratio \(r_0(1+1/n)^2\) is less than one from \(N\) onwards.
+This proves the claim for the entire main component.
+
+\paragraph{The small component.}
+When \(1\le R\le a\) the order of \(A\) and \(R\) can reverse.
+We use \(Y\le1\) and the second moment \(1/n\) of a spherical coordinate
+to write
+\begin{align*}
+ T_{A,R}(t)&=R^n(1-Y)-(R^n-1)(1-X)\\
+ &\ge -(a^n-1)\min\{2,a^2t^2/(2n)\}\ge-2w(t).
+\end{align*}
+Indeed \(1-\cos x\le x^2/2\), \(a^2\le2\), and
+\(a^n\le e^{1/n}\le n/(n-1)\le2\).
+Averaging, with the small component of weight at most \(\eta\le1/64\),
+gives
+\[
+ S_1(k)\ge\bigl(\tfrac35(1-\eta)-2\eta\bigr)w(|k|)
+      \ge \tfrac12 w(|k|).
+\]
+Equation~\eqref{eq:affine} proves part~\textup{(ii)}, including the
+exact terminal fraction.
+
+\section{The integer-count condition for arbitrary windows}\label{sec:windows}
+
+Here the lower bound near zero in \eqref{eq:sbound} matters. At the
+terminal intensity there is no positive uniform lower bound on \(S_1\).
+We instead control how much of the Fourier mass of an indicator can be
+concentrated near zero.
+
+Fix \(0<\lambda\le1\) and a bounded measurable \(W\). If \(M=\rho|W|<1\),
+then \(G\ge0\) and \(\int |W\cap(W-u)|\dd u=|W|^2\) give
+\(V_\lambda(W)\ge M-M^2\) directly from \eqref{eq:variance}. This
+includes null windows. Suppose now that \(M\ge1\).
+Plancherel applied to the indicator and each of its translates yields
+\begin{equation}\label{eq:plancherel}
+ V_\lambda(W)=\frac{\rho}{(2\pi)^n}
+        \int_{\R^n}|\widehat{\ind_W}(k)|^2 S_\lambda(k)\dd k .
+\end{equation}
+Since \(|\widehat{\ind_W}|^2\) is integrable and \(H\) has finite total
+variation, Fubini applies also in the presence of contact mass.
+
+Set \(K=\sqrt{2n}(\lambda/M)^{1/n}\le\sqrt{2n}\). Plancherel makes
+\(\mathrm d\pi_W=|\widehat{\ind_W}(k)|^2\dd k/((2\pi)^n|W|)\)
+a probability measure. Using \(|\widehat{\ind_W}|\le |W|\) and
+\(|W|=Mv_n/\lambda\) gives
+\begin{equation}\label{eq:windowmass}
+ \pi_W\{|k|\le K\}\le \frac{|W|v_nK^n}{(2\pi)^n}
+ =\frac{v_n^2(2n)^{n/2}}{(2\pi)^n}
+ \le \bigl(e\sqrt{2/n}\bigr)^n<\frac12 .
+\end{equation}
+Here \(v_ne^{-n/2}\le\int_{\R^n}e^{-n|x|^2/2}\dd x=(2\pi/n)^{n/2}\).
+For \(|k|>K\), inequality~\eqref{eq:sbound} implies
+\[
+ S_\lambda(k)\ge 1-\lambda+\tfrac12\lambda^{1+2/n}M^{-2/n}
+              \ge \tfrac12 M^{-2/n}.
+\]
+For the second step use
+\(1-\lambda^{1+2/n}\le(1+2/n)(1-\lambda)\le 2(1-\lambda)\)
+and \(M^{-2/n}\le1\).
+As the integrand is nonnegative everywhere, \eqref{eq:plancherel} gives
+\[
+ V_\lambda(W)=M\int S_\lambda\dd\pi_W>
+ \tfrac14 M^{1-2/n}\ge\tfrac14\ge\{M\}(1-\{M\}).
+\]
+This proves part~\textup{(iii)} and completes the proofs of
+Theorem~\ref{thm:main} and Corollary~\ref{cor:singular}.
+
+\section{A consequence for weighted configurations}\label{sec:poisson}
+
+The inequality on the two bands extends to a finite measure whose mass
+in a unit ball is controlled at its own points. For example, giving mass
+\(1/D\) to each site of a finite set in which every site sees at most
+\(D\) sites in its open unit ball, including itself, meets the hypothesis
+below. These sites need not be unit-separated.
+
+\begin{proposition}\label{prop:measure}
+Let \(\xi\) be a finite nonnegative Borel measure on \(\R^n\) such that
+\(\xi(B(x,1))\le1\) for \(\xi\)-almost every \(x\), with balls open.
+Let \(D(\xi)\) and \(F(\xi)\) be the \(\xi\otimes\xi\) masses of pairs
+with displacement in \(\NR\) and \(\GA\), respectively. Then
+\begin{equation}\label{eq:poisson}
+ e^{-2}D(\xi)\le1.159^n\xi(\R^n)+2\cdot4^nF(\xi).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Assume \(s=\xi(\R^n)>0\), the zero case being immediate. Draw a Poisson
+number of points of mean \(s\), independently with law \(\xi/s\).
+Delete each occurrence having another occurrence at distance strictly
+less than one. Coincidences are deleted too. The retained set \(P\)
+is unit-separated.
+
+For an ordered pair of marks at \(x,y\) with \(|x-y|\ge1\), let
+\(U=B(x,1)\cup B(y,1)\). The other marks must avoid \(U\). Summing over
+the number \(k\) of original occurrences gives the weight of the retained
+pair against \(\xi(\mathrm dx)\xi(\mathrm dy)\) as
+\[
+ e^{-s}\sum_{k\ge2}\frac{k(k-1)}{k!}
+       \bigl(s-\xi(U)\bigr)^{k-2}=e^{-\xi(U)} .
+\]
+The weight belongs to \([e^{-2},1]\) almost everywhere on both bands.
+Thus \(\E D(P)\ge e^{-2}D(\xi)\), \(\E F(P)\le F(\xi)\), and
+\(\E|P|\le s\). Taking expectations in \eqref{eq:two} proves the result.
+\end{proof}
+
+For the pair data in Section~\ref{sec:construction}, the second band
+has exponentially little mass relative to the first. A general measure
+in Proposition~\ref{prop:measure} has no such restriction. In particular
+the proposition alone gives no improvement to the unrestricted packing
+exponent. The appendix quantifies a related limitation of a direct
+comparison between packing and hard-sphere pressure.
+
+\appendix
+\section{The activity range in a pressure comparison}\label{sec:pressure}
+
+The preceding proof uses no pressure estimate. We give the comparison
+separately because its exponential cost changes form when the activity
+decreases with dimension. Use \(\mathrm d\mu=\mathrm dx/v_n\),
+\(Q_L=[0,L)^n\), and for a bounded measurable region \(D\) of positive volume define
+\[
+ Z_D(z)=\sum_{k\ge0}\frac{z^k}{k!}
+    \int_{D^k}\prod_{i<j}\ind_{\{|x_i-x_j|\ge1\}}\dd\mu^k,
+ \qquad p_D(z)=\frac{\log Z_D(z)}{\mu(D)}.
+\]
+For fixed \(n\) and \(z>0\) the limit \(p_n(z)=\lim_{L\to\infty}p_{Q_L}(z)\)
+exists. Indeed, omitting exclusions between cubes of side \(L\) gives
+the upper bound \(p_{Q_L}(z)\) for the limsup over growing boxes, since
+the leftover region has pressure at most \(z\). Allowing points only in
+cubes on a grid of pitch \(L+1\) gives the lower bound
+\((L/(L+1))^n p_{Q_L}(z)\) for the liminf. The bounds differ by a
+quantity tending to zero as \(L\to\infty\).
+
+Marking one particle in the sum shows that \(p'_D(z)\) is the expected
+fraction of \(D\) available for another particle under the probability
+law obtained by normalizing the weights by \(Z_D(z)\). The expected
+number of particles is \(z\mu(D)p'_D(z)\). Each excludes at most one unit
+of \(\mu\)-volume, so \(1-zp'_D(z)\le p'_D(z)\le1\). Integration yields
+\begin{equation}\label{eq:pressure}
+ \log(1+z)\le p_n(z)\le z .
+\end{equation}
+
+Take \(M_L\) unit-separated centers in \(Q_L\), dilate their positions
+by \(1+2r\), and allow zero or one particle in each radius-\(r\) ball
+about the new positions. Points in different balls are always compatible.
+The resulting contribution to the partition function of a translated
+cube of side \((1+2r)L+2r\) is \((1+zr^n)^{M_L}\), since the labels
+cancel the factorial. For maximal cardinality,
+\(M_L/\mu(Q_L)\to 2^n\Delta_n\). Tiling by \(L\)-cubes gives one
+inequality and repeating the configuration on pitch \(L+1\) gives
+the other. Taking the limit and then optimizing \(r\) at \(z=A^n\) gives
+\begin{equation}\label{eq:pockets}
+ 2^n\Delta_n\le p_n(A^n)C_n(A),\qquad
+ C_n(A)=\inf_{r>0}\frac{(1+2r)^n}{\log(1+(Ar)^n)} .
+\end{equation}
+
+For fixed \(A>0\), one has \(C_n(A)^{1/n}\to1+2/A\). To see this,
+let \(u=Ar\), \(d=2/(A+2)\). Taking \(u=1\) gives the upper bound
+\((1+2/A)^n/\log 2\). For \(u\le1\), bounding the logarithm by
+\(u^n\) gives a lower bound \((1/u+2/A)^n\ge(1+2/A)^n\).
+For \(u\ge1\), use
+\[
+ \log(1+u^n)\le\log 2+n(u-1)\le d^{-1}(1+d(u-1))^n,
+ \qquad 1+2r=(1+2/A)(1+d(u-1)).
+\]
+Thus \(C_n(A)\ge d(1+2/A)^n\) in all cases.
+
+By \eqref{eq:pressure}, \(\liminf_n p_n(A^n)^{1/n}\ge\min(1,A)\).
+For \(0<A<1\), the lower and upper bounds both have \(n\)-th root
+tending to \(A\). Consequently the largest decay exponent one could
+deduce from the right side of \eqref{eq:pockets} alone is bounded above by
+\begin{equation}\label{eq:ceiling}
+ 1-\log_2\!\bigl((1+2/A)\min(1,A)\bigr)
+ =\begin{cases}
+   1-\log_2(A+2),&0<A<1,\\
+   1-\log_2(1+2/A),&A\ge1 .
+ \end{cases}
+\end{equation}
+In the first range, the \(n\)-th root of the right side of
+\eqref{eq:pockets} actually tends to \(A+2\). For instance, at
+\(A=1/2\) it tends to \(5/2\).
+
+\clearpage
+\section*{Scope of the computations}
+
+The two spherical code bounds and the Fourier tail require precise
+numerical comparisons. The accompanying program squares the rational
+bounds in \eqref{eq:rayleigh}, clears the denominators
+in \eqref{eq:integer}, and checks the scalar inequalities in
+\eqref{eq:degree}, \eqref{eq:loss} and \eqref{eq:windowmass} at the
+endpoints used in the proof.
+
+It also checks the deletion count on every three-way labeling of the
+ten pairs on five vertices, tests \eqref{eq:centroid} in one coordinate,
+and compares nine nonconstant coefficients in \eqref{eq:wronskian} for
+each of twelve choices of dimension and radii. For \eqref{eq:poisson}
+it enumerates samples of two through five marks on four sites. These
+finite tests use integer and rational arithmetic. The arguments for all
+dimensions, all frequencies and all windows, the sum over Poisson
+sample sizes, and the passage to stationary processes are analytic.
+
+\section*{Author contributions and use of AI}
+
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{5pt}
+
+\bibitem{BN}
+A.~M. Barg and D.~Yu. Nogin,
+Spectral approach to linear programming bounds on codes,
+\emph{Problems of Information Transmission} \textbf{42} (2006),
+no.~2, 77--89.
+\doi{10.1134/S0032946006020025}.
+
+\bibitem{HST}
+A.~B. Hopkins, F.~H. Stillinger and S. Torquato,
+Densest local sphere-packing diversity: General concepts and application
+to two dimensions,
+\emph{Physical Review E} \textbf{81} (2010), no.~4, 041305.
+\doi{10.1103/PhysRevE.81.041305}.
+
+\bibitem{KLS}
+T. Kuna, J.~L. Lebowitz and E.~R. Speer,
+Necessary and sufficient conditions for realizability of point processes,
+\emph{Annals of Applied Probability} \textbf{21} (2011), no.~4,
+1253--1281. \doi{10.1214/10-AAP703}.
+
+\bibitem{Tanaka}
+\emph{A strict asymptotic upper bound for unrestricted sphere packing},
+submitted by T. Tanaka, 2026.
+\href{https://hexagonmath.org/2612.05232v1}{Hexagon:2612.05232v1}.
+
+\bibitem{TS}
+S. Torquato and F.~H. Stillinger,
+New conjectural lower bounds on the optimal density of sphere packings,
+\emph{Experimental Mathematics} \textbf{15} (2006), no.~3, 307--331.
+\doi{10.1080/10586458.2006.10128964}.
+
+\bibitem{VGT}
+C. Vanoni, A. Guo and S. Torquato,
+Analysis of conjectural improvements to Minkowski's lower bound on the
+sphere packing density, 2026.
+\href{https://arxiv.org/abs/2608.00920}{arXiv:2608.00920}.
+
+\bibitem{Yamada}
+M. Yamada,
+Geometrical study of the pair distribution function in the many-body
+problem, \emph{Progress of Theoretical Physics} \textbf{25} (1961),
+no.~4, 579--594. \doi{10.1143/PTP.25.579}.
+
+\end{thebibliography}
+\end{document}
